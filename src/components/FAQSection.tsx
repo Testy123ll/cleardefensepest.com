@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { ChevronDown } from "lucide-react";
+import { siteConfig } from "@/config";
 
 const faqs = [
   {
@@ -12,11 +13,11 @@ const faqs = [
   },
   {
     q: "How quickly can you get to my home?",
-    a: "We offer same-day service for emergencies and typically schedule routine inspections within 24–48 hours. We serve Austin, Round Rock, Cedar Park, Pflugerville, and all surrounding communities.",
+    a: `We offer same-day service for emergencies and typically schedule routine inspections within 24–48 hours. We serve ${siteConfig.company.serviceAreas}.`,
   },
   {
-    q: "What pests are most common in Austin?",
-    a: "Austin homeowners most frequently deal with fire ants, roaches (especially smoky browns), scorpions, mosquitoes, termites, and rodents. Our treatment plans are specifically designed for Central Texas pest pressure.",
+    q: `What pests are most common in ${siteConfig.company.city}?`,
+    a: `${siteConfig.company.city} homeowners most frequently deal with fire ants, roaches, scorpions, mosquitoes, termites, and rodents. Our treatment plans are specifically designed for local pest pressure.`,
   },
   {
     q: "Do I need to leave my house during treatment?",
@@ -24,7 +25,7 @@ const faqs = [
   },
   {
     q: "How often should I schedule pest control service?",
-    a: "We recommend quarterly treatments for year-round protection in the Austin climate. However, we'll customize a plan based on your property, pest history, and budget during your free inspection.",
+    a: "We recommend quarterly treatments for year-round protection. However, we'll customize a plan based on your property, pest history, and budget during your free inspection.",
   },
 ];
 
@@ -49,7 +50,7 @@ const FAQSection = () => {
             Frequently Asked Questions
           </h2>
           <p className="reveal text-muted-foreground text-lg" style={{ transitionDelay: "0.1s" }}>
-            Everything Austin homeowners want to know before booking.
+            Everything {siteConfig.company.city} homeowners want to know before booking.
           </p>
         </div>
 
@@ -64,7 +65,7 @@ const FAQSection = () => {
               >
                 <button
                   onClick={() => setOpenIndex(isOpen ? null : i)}
-                  className="w-full flex items-center justify-between gap-4 p-5 md:p-6 text-left"
+                  className="w-full flex items-center justify-between gap-4 p-5 md:p-6 text-left cursor-pointer"
                 >
                   <span className="font-semibold text-foreground text-sm md:text-base">{faq.q}</span>
                   <ChevronDown
